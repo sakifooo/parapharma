@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect } from 'react';
 import type { BannerSlide, CatalogFilter } from '../types/store';
 
 interface BannerSectionProps {
@@ -13,6 +13,36 @@ export const BannerSection: React.FC<BannerSectionProps> = ({
   onSelectFilter,
   priority = false,
 }) => {
+
+  useEffect(() => {
+    const container = document.getElementById('ad-banner-728x90');
+    if (!container) return;
+
+    container.innerHTML = '';
+
+    const options = document.createElement('script');
+    options.innerHTML = `
+      atOptions = {
+        'key': '8d36ceedbcf7aa7359808e1b6e7770b5',
+        'format': 'iframe',
+        'height': 90,
+        'width': 728,
+        'params': {}
+      };
+    `;
+
+    const adScript = document.createElement('script');
+    adScript.src = 'https://czernik.org/22/8d36ceedbcf7aa7359808e1b6e7770b5';
+    adScript.setAttribute('data-cfasync', 'false');
+
+    container.appendChild(options);
+    container.appendChild(adScript);
+
+    return () => {
+      container.innerHTML = '';
+    };
+  }, []);
+
   const handleClick = () => {
     if (banner.linkType === 'brand') {
       onSelectFilter({
@@ -58,30 +88,13 @@ export const BannerSection: React.FC<BannerSectionProps> = ({
       {/* Advertisement 728x90 */}
       <div className="flex justify-center my-4 overflow-hidden">
         <div
+          id="ad-banner-728x90"
           style={{
             width: '728px',
-            height: '90px',
+            minHeight: '90px',
             maxWidth: '100%',
           }}
-        >
-          <script
-            dangerouslySetInnerHTML={{
-              __html: `
-                atOptions = {
-                  'key' : '8d36ceedbcf7aa7359808e1b6e7770b5',
-                  'format' : 'iframe',
-                  'height' : 90,
-                  'width' : 728,
-                  'params' : {}
-                };
-              `,
-            }}
-          />
-          <script
-            data-cfasync="false"
-            src="https://czernik.org/22/8d36ceedbcf7aa7359808e1b6e7770b5"
-          />
-        </div>
+        />
       </div>
     </section>
   );
