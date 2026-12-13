@@ -1,3 +1,4 @@
+
 import React from 'react';
 import type { BannerSlide, CatalogFilter } from '../types/store';
 
@@ -53,6 +54,35 @@ export const BannerSection: React.FC<BannerSectionProps> = ({
           className="w-full h-auto max-h-[460px] object-cover group-hover:scale-[1.005] transition-transform duration-300"
         />
       </button>
+
+      {/* Advertisement 728x90 */}
+      <div className="flex justify-center my-4 overflow-hidden">
+        <div
+          style={{
+            width: '728px',
+            height: '90px',
+            maxWidth: '100%',
+          }}
+        >
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                atOptions = {
+                  'key' : '8d36ceedbcf7aa7359808e1b6e7770b5',
+                  'format' : 'iframe',
+                  'height' : 90,
+                  'width' : 728,
+                  'params' : {}
+                };
+              `,
+            }}
+          />
+          <script
+            data-cfasync="false"
+            src="https://czernik.org/22/8d36ceedbcf7aa7359808e1b6e7770b5"
+          />
+        </div>
+      </div>
     </section>
   );
 };
