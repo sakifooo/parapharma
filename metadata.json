@@ -1,0 +1,6 @@
+{
+  "name": "New Era Parapharmacie",
+  "description": "Parapharmacie à Guéliz Marrakech et en ligne au Maroc. Marques de dermocosmétique, soins visage, solaires, compléments alimentaires, K-Beauty et bébé à prix réduits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
